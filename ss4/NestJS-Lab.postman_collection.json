@@ -1,0 +1,181 @@
+{
+  "info": {
+    "name": "NestJS - 6 bai tap",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Password sai (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/users",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"password\": \"123456\",\n  \"phone\": \"0912345678\"\n}"
+        }
+      }
+    },
+    {
+      "name": "01 - Hop le (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/users",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"password\": \"Abc123\",\n  \"phone\": \"0912345678\"\n}"
+        }
+      }
+    },
+    {
+      "name": "02 - Pagination (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users?page=1&limit=2&sortBy=name&sortOrder=desc"
+      }
+    },
+    {
+      "name": "03 - Intersection (200)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/posts/1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"NestJS\",\n  \"content\": \"DTO validation\",\n  \"role\": \"editor\",\n  \"canPublish\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "03 - Role sai (400)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/posts/1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"NestJS\",\n  \"content\": \"DTO validation\",\n  \"role\": \"guest\",\n  \"canPublish\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "04 - Ngay sai (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/events",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2026-12-10\",\n  \"endDate\": \"2026-12-09\"\n}"
+        }
+      }
+    },
+    {
+      "name": "04 - Ngay dung (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/events",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2026-12-10\",\n  \"endDate\": \"2026-12-11\"\n}"
+        }
+      }
+    },
+    {
+      "name": "05 - Hypermedia (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/1"
+      }
+    },
+    {
+      "name": "06 - Anh dung (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/users/1/avatar",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "avatar",
+              "type": "file",
+              "src": "samples/avatar.png"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "06 - PDF sai (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/users/1/avatar",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "avatar",
+              "type": "file",
+              "src": "samples/invalid.pdf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "06 - Qua 2MB (413)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/users/1/avatar",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "avatar",
+              "type": "file",
+              "src": "samples/large.png"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
