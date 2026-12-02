@@ -1,0 +1,11 @@
+const router=require('express').Router();
+const auth=require('../controllers/auth');
+const limiter=require('../middlewares/rate-limit');
+const authenticate=require('../middlewares/auth');
+const wrap=fn=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
+router.post('/register',wrap(auth.register));
+router.post('/login',limiter,wrap(auth.login));
+router.post('/refresh-token',wrap(auth.refresh));
+router.post('/logout',wrap(auth.logout));
+router.get('/profile',authenticate,(req,res)=>res.json({userId:req.user.userId,role:req.user.role}));
+module.exports=router;
