@@ -1,0 +1,66 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Product {
+  id: Int!
+  name: String!
+  status: ProductStatus!
+}
+
+enum ProductStatus {
+  IN_STOCK
+  OUT_OF_STOCK
+  DISCONTINUED
+}
+
+type OrderItem {
+  productId: Int!
+  quantity: Int!
+}
+
+type Order {
+  id: Int!
+  items: [OrderItem!]!
+}
+
+type User {
+  id: Int!
+  name: String!
+}
+
+type Post {
+  id: Int!
+  title: String!
+  author(batch: Boolean! = true): User!
+}
+
+type Query {
+  productsList: [Product!]!
+  search: [SearchResultUnion!]!
+  posts: [Post!]!
+  postsWithoutLoader: [Post!]!
+}
+
+union SearchResultUnion = Post | User
+
+type Mutation {
+  createProduct(name: String!, status: ProductStatus!): Product!
+  createOrder(input: CreateOrderInput!): Order!
+  validateEmail(email: Email!): String!
+}
+
+input CreateOrderInput {
+  items: [CreateOrderItemInput!]!
+}
+
+input CreateOrderItemInput {
+  productId: Int!
+  quantity: Int!
+}
+
+scalar Email
+
+type Subscription {
+  productCreated: Product!
+}
